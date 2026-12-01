@@ -4,8 +4,8 @@ function nm(a){const k=a[0];return k==='ref'?[a[1]]:k==='range'?co(a):k==='call'
 function tk(s){let a=[],i=0,m;while(m=/^ *("((?:[^"]|"")*)"?|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?|([A-Za-z_$][\w$.]*)|<=|>=|<>|[^])/.exec(s.slice(i))){a.push(m[2]!==undefined?['s',m[2].replaceAll('""','"')]:m[3]!==undefined?['n',m[1]]:m[5]!==undefined?['i',m[1]]:['o',m[1]]);i+=m[0].length}return a}
 function ps(f){const z=tk(f);let p=0;const pk=()=>z[p],nx=()=>z[p++];
 function pr(t=nx(),u=t[1].toUpperCase(),k=t[0],c=_=>{if(nx()[1]!=')')throw 0}){if(k=='n')return['num',+t[1]];if(k=='s')return['str',t[1]];if(t[1]=='('){t=bi(0);c();return t}if(k<'o'){if(u=='TRUE'|u=='FALSE')return['bool',u=='TRUE'];try{t=rf(u)}catch{t=0}if(t){if(pk()?.[1]==':'){u=nx(nx());return['range',t,rf(u[1])]}return['ref',t]}if(pk()?.[1]=='('){t=[],nx();if(pk()[1]!=')')do{t.push(bi(0))}while(pk()[1]==','&&nx());c();return['call',u,t]}return['name',u]}throw 0}
-function un(){const t=pk();if(t&&t[0]==='o'&&(t[1]==='+'||t[1]==='-')){nx();return['un',t[1],un()]}let e=pr();while(pk()&&pk()[1]==='%'){nx();e=['un','%',e]}return e}
-function bi(p){let e=un();for(;;){const t=pk();if(!t)break;const o=t[1],q=o==='^'?4:o==='*'||o==='/'?3:o==='+'||o==='-'?2:o==='&'?1:/[<>=]/.test(o)?0:-1;if(q<0||q<p)break;nx();e=['bin',o,e,q===4?un():bi(q+1)]}return e}
+function un(){if(pk()?.[0]=='o'&&/[+-]/.test(pk()[1]))return['un',nx()[1],un()];let e;for(e=pr();pk()?.[1]=='%';e=['un','%',e])nx();return e}
+function bi(p){let e=un(),o,q,i;while(pk()&&(q=~(i='&+-*/^'.indexOf(o=pk()[1]))?(i+3)>>1:-(o<'9'))>=p){nx();e=['bin',o,e,bi(q+1)]}return e}
 const e=bi(0);if(p<z.length)throw 0;return e}
 function wb(t){const m=new Map;for(const l of t.split('\n')){const i=l.indexOf('\t');if(i<0)continue;const r=l.slice(0,i),c=l.slice(i+1);if(!c)m.set(r,['z']);else if(c[0]==='=')m.set(r,['f',ps(c.slice(1))]);else if(c[0]==="'")m.set(r,['s',c.slice(1)]);else if(c==='TRUE'||c==='FALSE')m.set(r,['b',c==='TRUE']);else if(/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(c))m.set(r,['n',+c]);else m.set(r,['s',c])}return m}
 
