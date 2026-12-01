@@ -10,10 +10,10 @@ const e=bi(0);if(p<z.length)throw 0;return e}
 function wb(t){const m=new Map;for(const l of t.split('\n')){const i=l.indexOf('\t');if(i<0)continue;const c=l.slice(i+1);m.set(l.slice(0,i),!c?['z']:c[0]=='='?['f',ps(c.slice(1))]:c[0]=="'"?['s',c.slice(1)]:c=='TRUE'||c=='FALSE'?['b',c[0]=='T']:/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(c)?['n',+c]:['s',c])}return m}
 
 let W,M,C;const V=['e','#VALUE!'],D=['e','#DIV/0!'],N=['e','#NUM!'];
-const tn=v=>{if(v[0]==='s'){const m=/^\s*([+-]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?)(%)?\s*$/i.exec(v[1]);return m?+m[1]/(m[4]?100:1):V}return{n:v[1],b:+v[1],z:0}[v[0]]??v}
-const ts=v=>({s:v[1],z:'',b:v[1]?'TRUE':'FALSE'}[v[0]]??(v[0]>'m'?v[1].toPrecision(15)*1+'':v))
-const tb=v=>({b:v[1],n:!!v[1],z:false,e:v}[v[0]]??(/^(true|false)$/i.test(v[1])?/^t/i.test(v[1]):V))
-const cmp=(a,b,o)=>{const z=v=>({n:0,s:'',b:false})[v[0]]??false;a[0]==='z'&&(a=[b[0],z(b)]);b[0]==='z'&&(b=[a[0],z(a)]);let d,u,w;d='nsb'.indexOf(a[0])-'nsb'.indexOf(b[0])||(a[0]==='s'?(u=a[1].toLowerCase())<(w=b[1].toLowerCase())?-1:u>w:a[1]-b[1]);return eval('d'+(o==='='?'==':o==='<>'?'!=':o)+'0')}
+const tn=([k,x],n=+(x+'').replace(/(?<=[\d.e])%\s*$/,''))=>/^[^xbo]*\d[^xbo]*$/i.test(x)&&n==n?n/100**/%/.test(x):{n:x,b:+x,z:0,s:V}[k]??[k,x]
+const ts=([k,x])=>({s:x,z:'',b:x?'TRUE':'FALSE'}[k]??(k>'m'?+x.toPrecision(15)+'':[k,x]))
+const tb=v=>v[0]=='s'?{true:!0,false:!1}[v[1].toLowerCase()]??V:v[0]=='e'?v:!!v[1]
+const cmp=(a,b,o,d,r=v=>~'nsb'.search(v[0]),l=(x,y)=>x[0]<'z'?x[1].toLowerCase?.()??x[1]:({n:0,s:''})[y[0]]??!1)=>{d=(r(b)||r(a))-(r(a)||r(b))||(l(a,b)>l(b,a))-(l(a,b)<l(b,a));return eval('d'+(o=='<>'?'!=':o=='='?'==':o)+'0')}
 const ci=w=>{C={};for(const[u,c]of w){if(c[0]!=='f')continue;const v=new Set,s=[...nm(c[1])];while(s.length){const x=s.pop();if(!v.has(x)){v.add(x);if(w.get(x)?.[0]==='f')s.push(...nm(w.get(x)[1]))}}C[u]=v.has(u)}}
 const val=R=>{if(C[R])return['e','#CIRC!'];let v=M.get(R);if(!v){const c=W.get(R)||['z'];v=c[0]==='f'?ev(c[1]):c;M.set(R,v)}return v}
 const ev=a=>{const k=a[0];if(a.length<3)return k==='ref'?val(a[1]):k==='name'?['e','#NAME?']:[k[0],a[1]];if(k[0]!=='b')return k[0]==='r'?V:k[0]==='c'?fn(a[1],a[2]):(()=>{const x=ev(a[2]),t=tn(x);return a[1]==='+'?x:t[0]?t:['n',a[1]==='%'?t/100:-t]})();const l=ev(a[2]),r=ev(a[3]),o=a[1];if(l[0]==='e')return l;if(r[0]==='e')return r;if(o==='&')return['s',ts(l)+ts(r)];if('=<>'.includes(o[0]))return['b',cmp(l,r,o)];const x=tn(l),y=tn(r);if(x[0]||y[0])return x[0]?x:y;if(o==='/')return y?['n',x/y]:D;if(o==='^'){const p=x**y;return!x&&y<0?D:!x&&y===0||x<0&&y%1||!isFinite(p)?N:['n',p]}return['n',eval('x'+o+'y')]}
