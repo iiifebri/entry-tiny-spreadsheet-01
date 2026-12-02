@@ -1,5 +1,5 @@
 function rf(s){let[,c,r]=/^\$?([A-Z]+)\$?(\d+)$/.exec(s.toUpperCase());return c+ +r}
-function co(g){let r=[],h=(x,y,f)=>{for(let i=x<y?x:y;i<=(x<y?y:x);)f(i++)};h(g[1].charCodeAt(0),g[2].charCodeAt(0),c=>h(+g[1].slice(1),+g[2].slice(1),d=>r.push(String.fromCharCode(c)+d)));return r}
+function co(g){let r=[],h=(x,y,f)=>{for(let i=x<y?x:y;i<=(x<y?y:x);)f(i++)};h(g[1].charCodeAt(0),g[2].charCodeAt(0),c=>h(+g[1].slice(1),+g[2].slice(1),d=>r.push(Z(c)+d)));return r}
 function nm(a){let[k,x,y,z]=a;return k==='ref'?[x]:k==='range'?co(a):k==='call'?y.flatMap(nm):[y,z].flatMap(v=>v?nm(v):[])}
 function tk(s,r=/ *(\"((?:[^\"]|\"\")*)\"?|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?|([A-Za-z_$][\w$.]*)|<=|>=|<>|[^])/y,a=[],m){while(m=r.exec(s))a.push(m[2]!=null?['s',m[2].replace(/\"\"/g,'\"')]:m[3]!=null?['n',m[1]]:m[5]!=null?['i',m[1]]:['o',m[1]]);return a}
 function ps(f,p=0,z=tk(f),pk=()=>z[p],nx=()=>z[p++],e){
@@ -8,8 +8,7 @@ const un=e=>{if(pk()?.[0]=='o'&&/[+-]/.test(pk()[1]))return['un',nx()[1],un()];f
 function bi(p,e,o,q,i){e=un();while(pk()&&(q=~(i='&+-*/^'.indexOf(o=pk()[1]))?i+3>>1:-(o<'9'))>=p)nx(),e=['bin',o,e,bi(q+1)];return e}
 if((e=bi(0),p-z.length))throw 0;return e}
 const wb=(t,m=new Map)=>{for(const[a,b]of t.split('\n').map(l=>l.split(/\t(.*)/)))b!=null&&m.set(a,!b?['z']:b[0]=='='?['f',ps(b.slice(1))]:b[0]=="'"?['s',b.slice(1)]:b=='TRUE'||b=='FALSE'?['b',b=='TRUE']:/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(b)?['n',+b]:['s',b]);return m}
-
-let W,M,C;const V=['e','#VALUE!'],D=['e','#DIV/0!'],N=['e','#NUM!'];
+let W,M,C;const V=['e','#VALUE!'],D=['e','#DIV/0!'],N=['e','#NUM!'],Z=String.fromCharCode;
 const tn=([k,x],n=+(x+'').replace(/(?<=[\d.e])%\s*$/,''))=>/^[^xbo]*\d[^xbo]*$/i.test(x)&&n==n?n/100**/%/.test(x):{n:x,b:+x,z:0,s:V}[k]??[k,x]
 const ts=([k,x])=>({s:x,z:'',b:x?'TRUE':'FALSE'}[k]??(k>'m'?+x.toPrecision(15)+'':[k,x]))
 const tb=v=>v[0]=='s'?{true:!0,false:!1}[v[1].toLowerCase()]??V:v[0]=='e'?v:!!v[1]
@@ -24,10 +23,9 @@ const CT=(a,c=0)=>{U(a,([k,x],q)=>{if(k=='n'||!q&&(k=='b'||k=='s'&&!tn([k,x])[0]
 const CC=a=>{let s='',r=U(a,v=>v[0]=='e'?v:void(s+=ts(v)));return r||['s',s]}
 const IF=(a,b)=>{if(a[3]||!a[1])return V;return(b=tb(ev(a[0])))[0]?b:b?ev(a[1]):ev(a[2]||['b',!1])}
 const E=146097,H=719468,LR=(a,r,t,n)=>a[2]?V:(t=ev(a[0]))[0]=='e'?t:(t=ts(t),n=a[1]?tn(ev(a[1])):1,n[0]?n:(n-=n%1,n<0?V:['s',t.substr(r?-n:0,n)])),LN=(a,v)=>a[1]?V:(v=ev(a[0]))[0]=='e'?v:['n',ts(v).length],F=(y,m,d,e,o)=>(e=(y-=m<3)/400|0,o=y%400,e*E+o*365+(o>>2)-(o/100|0)+((153*(m>2?m-3:m+9)+2)/5|0)+d+~H),G=(z,e,o,y,d,p,a,m)=>(z+=H,e=z/E|0,o=z%E,y=(o-(o/1460|0)+(o/36524|0)-(o/146096|0))/365|0,d=o-365*y-(y>>2)+(y/100|0),p=(5*d+2)/153|0,a=d-((153*p+2)/5|0)+1,m=p+3-(p>9)*12,[y+e*400+(m<3),m,a]),DT=(a,g=[],s,v,x)=>{if(a.length-3)return V;for(x of a){if((v=tn(ev(x)))[0])return v;g.push(v-v%1)}if(g[0]<1900|g[0]>9999)return N;return(s=F(...g)+25569)<61|s>2958465?N:['n',s]},YD=(a,k,s)=>a[1]?V:(s=tn(ev(a[0])),s[0]?s:(s-=s%1||0)<61|s>2958465?N:['n',G(s-25569)[k]])
-
 const Q=s=>[s.charCodeAt()-64,+s.slice(1),1,1]
 const T=(a,x,y,c,r)=>a[0]==='ref'?Q(a[1]):a[0]==='range'?(x=Q(a[1]),y=Q(a[2]),[c=Math.min(x[0],y[0]),r=Math.min(x[1],y[1]),y[1]-r+1,y[0]-c+1]):0
-const J=(c,r)=>String.fromCharCode(64+c)+r
+const J=(c,r)=>Z(64+c)+r
 const S=(t,v,y,f=-1,k)=>{for(let i=0,n=Math.max(t[2],t[3]);i<n;i++)if((k=val(J(t[0]+i*(t[3]>1),t[1]+i*(t[3]<2))))[0]==v[0]){if(cmp(k,v,y?y>0?'>':'<':'=')){if(!y)return i;break}else y?f=i:0}return f}
 const VL=(a,v,t,c,p=1,f,A=['e','#N/A'])=>!a[2]||a[4]?V:(v=ev(a[0]))[0]=='e'?v:v[0]=='z'?A:!(t=T(a[1]))?V:(c=tn(ev(a[2])))[0]?c:(c-=c%1,a[3]&&(p=tb(ev(a[3])))[0]?p:c<1?V:c>t[3]?['e','#REF!']:(f=S((t[3]=1,t),v,p))<0?A:val(J(t[0]+c-1,t[1]+f)))
 const IX=(a,t,r,c)=>!a[1]||a[3]?V:!(t=T(a[0]))?V:(r=tn(ev(a[1])))[0]?r:(r-=r%1,c=a[2]?tn(ev(a[2])):t[2]<2&&t[3]>1?r+(r=1)*0:1,c[0]?c:(c-=c%1,r<1||c<1?V:r>t[2]||c>t[3]?['e','#REF!']:val(J(t[0]+c-1,t[1]+r-1))))
