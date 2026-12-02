@@ -29,8 +29,8 @@ const Q=s=>[s.charCodeAt()-64,+s.slice(1),1,1]
 const T=(a,x,y,c,r)=>a[0]==='ref'?Q(a[1]):a[0]==='range'?(x=Q(a[1]),y=Q(a[2]),[c=Math.min(x[0],y[0]),r=Math.min(x[1],y[1]),y[1]-r+1,y[0]-c+1]):0
 const J=(c,r)=>String.fromCharCode(64+c)+r
 const S=(t,v,y,f=-1,k)=>{for(let i=0,n=Math.max(t[2],t[3]);i<n;i++)if((k=val(J(t[0]+i*(t[3]>1),t[1]+i*(t[3]<2))))[0]==v[0]){if(cmp(k,v,y?y>0?'>':'<':'=')){if(!y)return i;break}else y?f=i:0}return f}
-const VL=(a,v,t,c,p=1,f,A=['e','#N/A'])=>{if(!a[2]||a[4])return V;v=ev(a[0]);if(v[0]=='z')v=A;if(v[0]=='e')return v;if(!(t=T(a[1])))return V;c=tn(ev(a[2]));if(c[0])return c;c-=c%1;if(a[3]&&(p=tb(ev(a[3])))[0])return p;return c<1?V:c>t[3]?['e','#REF!']:(f=S((t[3]=1,t),v,+p))<0?A:val(J(t[0]+c-1,t[1]+f))}
-const IX=(a,t,r,c)=>{if(!a[1]||a[3])return V;if(!(t=T(a[0])))return V;if((r=tn(ev(a[1])))[0])return r;r-=r%1;c=a[2]?tn(ev(a[2])):t[2]<2&&t[3]>1?r+(r=1)*0:1;if(c[0])return c;c-=c%1;return r<1||c<1?V:r>t[2]||c>t[3]?['e','#REF!']:val(J(t[0]+c-1,t[1]+r-1))}
+const VL=(a,v,t,c,p=1,f,A=['e','#N/A'])=>!a[2]||a[4]?V:(v=ev(a[0]))[0]=='e'?v:v[0]=='z'?A:!(t=T(a[1]))?V:(c=tn(ev(a[2])))[0]?c:(c-=c%1,a[3]&&(p=tb(ev(a[3])))[0]?p:c<1?V:c>t[3]?['e','#REF!']:(f=S((t[3]=1,t),v,p))<0?A:val(J(t[0]+c-1,t[1]+f)))
+const IX=(a,t,r,c)=>!a[1]||a[3]?V:!(t=T(a[0]))?V:(r=tn(ev(a[1])))[0]?r:(r-=r%1,c=a[2]?tn(ev(a[2])):t[2]<2&&t[3]>1?r+(r=1)*0:1,c[0]?c:(c-=c%1,r<1||c<1?V:r>t[2]||c>t[3]?['e','#REF!']:val(J(t[0]+c-1,t[1]+r-1))))
 const MT=(a,v,t,y=1,f,A=['e','#N/A'])=>!a[1]||a[3]?V:(v=ev(a[0]))[0]=='e'?v:v[0]=='z'?A:!(t=T(a[1]))?V:a[2]&&(y=tn(ev(a[2])))[0]?y:t[2]>1&t[3]>1?A:(f=S(t,v,y))<0?A:['n',f+1]
 const fn=(n,a,d={SUM:[SM,0],AVERAGE:[SM,1],MIN:[SM,2],MAX:[SM,3],COUNT:[CT],CONCAT:[CC],IF:[IF],LEFT:[LR,0],RIGHT:[LR,1],LEN:[LN],DATE:[DT],YEAR:[YD,0],MONTH:[YD,1],DAY:[YD,2],VLOOKUP:[VL],INDEX:[IX],MATCH:[MT]},e=d[n])=>e?e[0](a,e[1]):['e','#NAME?']
 import f from'fs';
