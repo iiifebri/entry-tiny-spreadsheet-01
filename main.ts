@@ -1,13 +1,13 @@
 function rf(s){let[,c,r]=/^\$?([A-Z]+)\$?(\d+)$/.exec(s.toUpperCase());return c+ +r}
 function co(g){let r=[],h=(x,y,f)=>{for(let i=x<y?x:y;i<=(x<y?y:x);)f(i++)};h(g[1].charCodeAt(0),g[2].charCodeAt(0),c=>h(+g[1].slice(1),+g[2].slice(1),d=>r.push(String.fromCharCode(c)+d)));return r}
 function nm(a){let[k,x,y,z]=a;return k==='ref'?[x]:k==='range'?co(a):k==='call'?y.flatMap(nm):[y,z].flatMap(v=>v?nm(v):[])}
-function tk(s){let a=[],i=0,m;while(m=/^ *("((?:[^"]|"")*)"?|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?|([A-Za-z_$][\w$.]*)|<=|>=|<>|[^])/.exec(s.slice(i))){a.push(m[2]!==undefined?['s',m[2].replaceAll('""','"')]:m[3]!==undefined?['n',m[1]]:m[5]!==undefined?['i',m[1]]:['o',m[1]]);i+=m[0].length}return a}
-function ps(f){const z=tk(f);let p=0;const pk=()=>z[p],nx=()=>z[p++];
+function tk(s,r=/ *(\"((?:[^\"]|\"\")*)\"?|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?|([A-Za-z_$][\w$.]*)|<=|>=|<>|[^])/y,a=[],m){while(m=r.exec(s))a.push(m[2]!=null?['s',m[2].replace(/\"\"/g,'\"')]:m[3]!=null?['n',m[1]]:m[5]!=null?['i',m[1]]:['o',m[1]]);return a}
+function ps(f,p=0,z=tk(f),pk=()=>z[p],nx=()=>z[p++],e){
 function pr(t=nx(),u=t[1].toUpperCase(),k=t[0],c=_=>{if(nx()[1]!=')')throw 0}){if(k=='n')return['num',+t[1]];if(k=='s')return['str',t[1]];if(t[1]=='('){t=bi(0);c();return t}if(k<'o'){if(u=='TRUE'|u=='FALSE')return['bool',u=='TRUE'];try{t=rf(u)}catch{t=0}if(t){if(pk()?.[1]==':'){u=nx(nx());return['range',t,rf(u[1])]}return['ref',t]}if(pk()?.[1]=='('){t=[],nx();if(pk()[1]!=')')do{t.push(bi(0))}while(pk()[1]==','&&nx());c();return['call',u,t]}return['name',u]}throw 0}
 function un(){if(pk()?.[0]=='o'&&/[+-]/.test(pk()[1]))return['un',nx()[1],un()];let e;for(e=pr();pk()?.[1]=='%';e=['un','%',e])nx();return e}
 function bi(p){let e=un(),o,q,i;while(pk()&&(q=~(i='&+-*/^'.indexOf(o=pk()[1]))?(i+3)>>1:-(o<'9'))>=p){nx();e=['bin',o,e,bi(q+1)]}return e}
-const e=bi(0);if(p<z.length)throw 0;return e}
-function wb(t){const m=new Map;for(const l of t.split('\n')){const i=l.indexOf('\t');if(i<0)continue;const c=l.slice(i+1);m.set(l.slice(0,i),!c?['z']:c[0]=='='?['f',ps(c.slice(1))]:c[0]=="'"?['s',c.slice(1)]:c=='TRUE'||c=='FALSE'?['b',c[0]=='T']:/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(c)?['n',+c]:['s',c])}return m}
+if((e=bi(0),p-z.length))throw 0;return e}
+const wb=(t,m=new Map)=>{for(const[a,b]of t.split('\n').map(l=>l.split(/\t(.*)/)))b!=null&&m.set(a,!b?['z']:b[0]=='='?['f',ps(b.slice(1))]:b[0]=="'"?['s',b.slice(1)]:b=='TRUE'||b=='FALSE'?['b',b=='TRUE']:/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(b)?['n',+b]:['s',b]);return m}
 
 let W,M,C;const V=['e','#VALUE!'],D=['e','#DIV/0!'],N=['e','#NUM!'];
 const tn=([k,x],n=+(x+'').replace(/(?<=[\d.e])%\s*$/,''))=>/^[^xbo]*\d[^xbo]*$/i.test(x)&&n==n?n/100**/%/.test(x):{n:x,b:+x,z:0,s:V}[k]??[k,x]
