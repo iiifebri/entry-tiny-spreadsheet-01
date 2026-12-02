@@ -9,13 +9,13 @@ function bi(p,e,o,q,i){e=un();while(pk()&&(q=~(i='&+-*/^'.indexOf(o=pk()[1]))?i+
 if((e=bi(0),p-z.length))throw 0;return e}
 const wb=(t,m=new Map)=>{for(const[a,b]of t.split('\n').map(l=>l.split(/\t(.*)/)))b!=null&&m.set(a,!b?['z']:b[0]=='='?['f',ps(b.slice(1))]:b[0]=="'"?['s',b.slice(1)]:b=='TRUE'||b=='FALSE'?['b',b=='TRUE']:/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(b)?['n',+b]:['s',b]);return m}
 let W,M,C;const V=['e','#VALUE!'],D=['e','#DIV/0!'],N=['e','#NUM!'],Z=String.fromCharCode;
-const tn=([k,x],n=+(x+'').replace(/(?<=[\d.e])%\s*$/,''))=>/^[^xbo]*\d[^xbo]*$/i.test(x)&&n==n?n/100**/%/.test(x):{n:x,b:+x,z:0,s:V}[k]??[k,x]
+const tn=([k,x],n=+(x+'').replace(/(?<=[\d.e])\s*%\s*$/,''))=>/^[^xbo]*\d[^xbo]*$/i.test(x)&&n==n?n/100**/%/.test(x):{n:x,b:+x,z:0,s:V}[k]??[k,x]
 const ts=([k,x])=>({s:x,z:'',b:x?'TRUE':'FALSE'}[k]??(k>'m'?+x.toPrecision(15)+'':[k,x]))
 const tb=v=>v[0]=='s'?{true:!0,false:!1}[v[1].toLowerCase()]??V:v[0]=='e'?v:!!v[1]
 const cmp=(a,b,o,d,r=v=>~'nsb'.search(v[0]),l=(x,y)=>x[0]<'z'?x[1].toLowerCase?.()??x[1]:({n:0,s:''})[y[0]]??!1)=>{d=(r(b)||r(a))-(r(a)||r(b))||(l(a,b)>l(b,a))-(l(a,b)<l(b,a));return eval('d'+(o=='<>'?'!=':o=='='?'==':o)+'0')}
 const ci=w=>{C={};for(const[u,c]of w)if(c[0]=='f'){let v={},g,s=nm(c[1]);for(const x of s)v[x]||(v[x]=1,(g=w.get(x))?.[0]=='f'&&s.push(...nm(g[1])));C[u]=v[u]}}
 const val=(R,c=W.get(R)||['z'])=>C[R]?['e','#CIRC!']:M.get(R)||M.set(R,c[0]=='f'?ev(c[1]):c)&&M.get(R)
-const ev=([k,o,b,c],t)=>k[1]=='a'?k[0]=='r'?V:!b?['e','#NAME?']:fn(o,b):!b?k=='ref'?val(o):[k[0],o]:k>'c'?(b=ev(b),t=tn(b),t[0]?t:o=='+'?b:['n',o<'*'?t/100:-t]):(b=ev(b),c=ev(c),b[0]=='e'?b:c[0]=='e'?c:o<'*'?['s',ts(b)+ts(c)]:o>'9'&o<'^'?['b',cmp(b,c,o)]:(b=tn(b),c=tn(c),b[0]?b:c[0]?c:o>'/'?(t=b**c,!b&c<0?D:!b*!c||b<0&&c%1||!isFinite(t)?N:['n',t]):o=='/'&!c?D:['n',eval(`b${o}c`)]))
+const ev=([k,o,b,c],t)=>k[1]=='a'?k[0]=='r'?V:!b?['e','#NAME?']:fn(o,b):!b?k=='ref'?val(o):[k[0],o]:k>'c'?(b=ev(b),t=tn(b),t[0]?t:o=='+'?b:['n',o<'*'?t/100:-t]):(b=ev(b),c=ev(c),b[0]=='e'?b:c[0]=='e'?c:o<'*'?['s',ts(b)+ts(c)]:o>'9'&o<'^'?['b',cmp(b,c,o)]:(b=tn(b),c=tn(c),b[0]?b:c[0]?c:o>'/'?(t=b**c,!b&c<0?D:!b*!c||b<0&&c%1||!isFinite(t)?N:['n',t]):o=='/'&!c?D:(t=eval(`b${o}c`),isFinite(t)?['n',t]:N)))
 const L=a=>a[0][0]=='r'?a[0][1]=='e'?[a[1]]:co(a):[0]
 const U=(a,f,x,y,r)=>{for(x of a)for(y of L(x)){r=f(y?val(y):ev(x),y);if(r)return r}}
 const SM=(a,k,s=0,c=0,l=1/0,m=-l,g=t=>{s+=t;c++;l=t<l?t:l;m=t>m?t:m},r=U(a,(v,q,t)=>v[0]=='e'?v:q&&v[0]!='n'?void 0:(t=tn(v))[0]?t:g(t)))=>{return r||(k>1?['n',k<3?c&&l:c&&m]:c||!k?isFinite(s)?['n',k?s/c:s]:N:D)}
