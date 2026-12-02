@@ -4,8 +4,8 @@ function nm(a){let[k,x,y,z]=a;return k==='ref'?[x]:k==='range'?co(a):k==='call'?
 function tk(s,r=/ *(\"((?:[^\"]|\"\")*)\"?|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?|([A-Za-z_$][\w$.]*)|<=|>=|<>|[^])/y,a=[],m){while(m=r.exec(s))a.push(m[2]!=null?['s',m[2].replace(/\"\"/g,'\"')]:m[3]!=null?['n',m[1]]:m[5]!=null?['i',m[1]]:['o',m[1]]);return a}
 function ps(f,p=0,z=tk(f),pk=()=>z[p],nx=()=>z[p++],e){
 function pr(t=nx(),u=t[1].toUpperCase(),k=t[0],c=_=>{if(nx()[1]!=')')throw 0}){if(k=='n')return['num',+t[1]];if(k=='s')return['str',t[1]];if(t[1]=='('){t=bi(0);c();return t}if(k<'o'){if(u=='TRUE'|u=='FALSE')return['bool',u=='TRUE'];try{t=rf(u)}catch{t=0}if(t){if(pk()?.[1]==':'){u=nx(nx());return['range',t,rf(u[1])]}return['ref',t]}if(pk()?.[1]=='('){t=[],nx();if(pk()[1]!=')')do{t.push(bi(0))}while(pk()[1]==','&&nx());c();return['call',u,t]}return['name',u]}throw 0}
-function un(){if(pk()?.[0]=='o'&&/[+-]/.test(pk()[1]))return['un',nx()[1],un()];let e;for(e=pr();pk()?.[1]=='%';e=['un','%',e])nx();return e}
-function bi(p){let e=un(),o,q,i;while(pk()&&(q=~(i='&+-*/^'.indexOf(o=pk()[1]))?(i+3)>>1:-(o<'9'))>=p){nx();e=['bin',o,e,bi(q+1)]}return e}
+const un=e=>{if(pk()?.[0]=='o'&&/[+-]/.test(pk()[1]))return['un',nx()[1],un()];for(e=pr();pk()?.[1]=='%';nx())e=['un','%',e];return e}
+function bi(p,e,o,q,i){e=un();while(pk()&&(q=~(i='&+-*/^'.indexOf(o=pk()[1]))?i+3>>1:-(o<'9'))>=p)nx(),e=['bin',o,e,bi(q+1)];return e}
 if((e=bi(0),p-z.length))throw 0;return e}
 const wb=(t,m=new Map)=>{for(const[a,b]of t.split('\n').map(l=>l.split(/\t(.*)/)))b!=null&&m.set(a,!b?['z']:b[0]=='='?['f',ps(b.slice(1))]:b[0]=="'"?['s',b.slice(1)]:b=='TRUE'||b=='FALSE'?['b',b=='TRUE']:/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(b)?['n',+b]:['s',b]);return m}
 
