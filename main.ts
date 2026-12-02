@@ -14,8 +14,8 @@ const tn=([k,x],n=+(x+'').replace(/(?<=[\d.e])%\s*$/,''))=>/^[^xbo]*\d[^xbo]*$/i
 const ts=([k,x])=>({s:x,z:'',b:x?'TRUE':'FALSE'}[k]??(k>'m'?+x.toPrecision(15)+'':[k,x]))
 const tb=v=>v[0]=='s'?{true:!0,false:!1}[v[1].toLowerCase()]??V:v[0]=='e'?v:!!v[1]
 const cmp=(a,b,o,d,r=v=>~'nsb'.search(v[0]),l=(x,y)=>x[0]<'z'?x[1].toLowerCase?.()??x[1]:({n:0,s:''})[y[0]]??!1)=>{d=(r(b)||r(a))-(r(a)||r(b))||(l(a,b)>l(b,a))-(l(a,b)<l(b,a));return eval('d'+(o=='<>'?'!=':o=='='?'==':o)+'0')}
-const ci=w=>{C={};for(const[u,c]of w){if(c[0]!=='f')continue;const v=new Set,s=[...nm(c[1])];while(s.length){const x=s.pop();if(!v.has(x)){v.add(x);if(w.get(x)?.[0]==='f')s.push(...nm(w.get(x)[1]))}}C[u]=v.has(u)}}
-const val=R=>{if(C[R])return['e','#CIRC!'];let v=M.get(R);if(!v){const c=W.get(R)||['z'];v=c[0]==='f'?ev(c[1]):c;M.set(R,v)}return v}
+const ci=w=>{C={};for(const[u,c]of w)if(c[0]=='f'){let v={},g,s=nm(c[1]);for(const x of s)v[x]||(v[x]=1,(g=w.get(x))?.[0]=='f'&&s.push(...nm(g[1])));C[u]=v[u]}}
+const val=(R,c=W.get(R)||['z'])=>C[R]?['e','#CIRC!']:M.get(R)||M.set(R,c[0]=='f'?ev(c[1]):c)&&M.get(R)
 const ev=a=>{const k=a[0];if(a.length<3)return k==='ref'?val(a[1]):k==='name'?['e','#NAME?']:[k[0],a[1]];if(k[0]!=='b')return k[0]==='r'?V:k[0]==='c'?fn(a[1],a[2]):(()=>{const x=ev(a[2]),t=tn(x);return a[1]==='+'?x:t[0]?t:['n',a[1]==='%'?t/100:-t]})();const l=ev(a[2]),r=ev(a[3]),o=a[1];if(l[0]==='e')return l;if(r[0]==='e')return r;if(o==='&')return['s',ts(l)+ts(r)];if('=<>'.includes(o[0]))return['b',cmp(l,r,o)];const x=tn(l),y=tn(r);if(x[0]||y[0])return x[0]?x:y;if(o==='/')return y?['n',x/y]:D;if(o==='^'){const p=x**y;return!x&&y<0?D:!x&&y===0||x<0&&y%1||!isFinite(p)?N:['n',p]}return['n',eval('x'+o+'y')]}
 const L=a=>a[0]==='ref'?[a[1]]:a[0]==='range'?co(a):0
 const U=(a,f)=>{for(const x of a){const l=L(x);let i=0;for(;;){const r=f(l?val(l[i]):ev(x),l?1:0);if(r!==undefined)return r;if(!l||++i>=l.length)break}}}
